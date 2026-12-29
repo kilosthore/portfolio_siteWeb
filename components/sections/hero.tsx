@@ -2,14 +2,14 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowDown, Download, Sparkles } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
 import { fadeUp } from "@/lib/motion";
+import { stats } from "@/lib/projects";
 
 const roles = [
-  "Développeur Fullstack",
-  "Designer UI/UX",
-  "Créateur d'expériences",
-  "Architecte Frontend",
+  "Développeur fullstack",
+  "Étudiant en programmation à La Cité",
+  "Applications web et outils Python",
 ];
 
 function AuroraBackground() {
@@ -97,8 +97,8 @@ export function Hero() {
           custom={0.3}
           className="max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed"
         >
-          Je conçois et développe des produits digitaux qui allient performance technique
-          et design soigné — de l&apos;idée au pixel parfait.
+          Je crée des applications web et des outils en Python, avec l&apos;aide d&apos;outils
+          d&apos;IA comme Claude.
         </motion.p>
 
         {/* CTAs */}
@@ -117,15 +117,6 @@ export function Hero() {
           >
             Voir mes projets
           </motion.a>
-          <motion.a
-            href="#"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-border text-foreground font-medium text-sm hover:border-primary/50 hover:bg-accent transition-all"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <Download className="h-4 w-4" />
-            Télécharger CV
-          </motion.a>
         </motion.div>
 
         {/* Stats */}
@@ -136,11 +127,7 @@ export function Hero() {
           custom={0.5}
           className="flex items-center gap-10 pt-4"
         >
-          {[
-            { value: "3+", label: "Ans d'exp." },
-            { value: "20+", label: "Projets" },
-            { value: "15+", label: "Technologies" },
-          ].map(({ value, label }) => (
+          {stats.map(({ value, label }) => (
             <div key={label} className="flex flex-col items-center gap-0.5">
               <span className="text-2xl font-bold gradient-text-light">{value}</span>
               <span className="text-xs text-muted-foreground">{label}</span>

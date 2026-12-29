@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Mail, ExternalLink, Link2 } from "lucide-react";
+import { Code2, Mail } from "lucide-react";
+import { GITHUB_URL } from "@/lib/projects";
 
 const socials = [
-  { icon: Code2, href: "https://github.com", label: "GitHub" },
-  { icon: Link2, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: ExternalLink, href: "https://x.com", label: "X" },
+  { icon: Code2, href: GITHUB_URL, label: "GitHub" },
   { icon: Mail, href: "mailto:josuekilongozi4@gmail.com", label: "Email" },
 ];
 
@@ -16,7 +15,7 @@ export function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start gap-1">
           <span className="font-mono text-sm font-semibold gradient-text-light">&lt;JK /&gt;</span>
-          <p className="text-xs text-muted-foreground">Développeur & Designer UI/UX</p>
+          <p className="text-xs text-muted-foreground">Développeur fullstack</p>
         </div>
 
         <div className="flex items-center gap-4">
@@ -37,7 +36,7 @@ export function Footer() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} — Conçu & Développé avec ♥
+          © {new Date().getFullYear()} — Josué K.
         </p>
       </div>
     </footer>

@@ -5,64 +5,41 @@ import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { fadeUp, stagger } from "@/lib/motion";
 
+/** Uniquement ce qui sert vraiment dans les projets présentés plus bas. */
 const categories = {
   "Développement": {
-    color: "oklch(0.68 0.22 275)",
     skills: [
-      { name: "React / Next.js", level: 92 },
-      { name: "TypeScript", level: 88 },
-      { name: "Node.js", level: 82 },
-      { name: "Python", level: 75 },
-      { name: "MongoDB / PostgreSQL", level: 80 },
-      { name: "Docker / CI/CD", level: 70 },
+      { name: "React / Next.js", use: "TorcolBank, GoldBrainIQ, ce site" },
+      { name: "Node.js / Express", use: "TorcolBank, CitéCovoit" },
+      { name: "Python / FastAPI", use: "GoldBrainIQ, ChokiCutter" },
     ],
-    tags: ["React", "Next.js", "TypeScript", "Node.js", "Python", "GraphQL", "REST API", "PostgreSQL", "MongoDB", "Redis", "Docker", "Git"],
+    tags: ["JavaScript", "TypeScript", "Python", "SQL", "HTML", "CSS", "React", "Next.js", "Node.js", "Express", "FastAPI", "Tailwind CSS", "EJS"],
   },
-  "Design": {
-    color: "oklch(0.68 0.2 310)",
+  "Données et IA": {
     skills: [
-      { name: "Figma", level: 90 },
-      { name: "Design System", level: 85 },
-      { name: "Prototypage", level: 88 },
-      { name: "Recherche UX", level: 78 },
-      { name: "Motion Design", level: 72 },
-      { name: "Accessibilité", level: 80 },
+      { name: "PostgreSQL", use: "TorcolBank, GoldBrainIQ" },
+      { name: "MongoDB", use: "CitéCovoit" },
+      { name: "scikit-learn", use: "GoldBrainIQ" },
+      { name: "faster-whisper", use: "ChokiCutter" },
     ],
-    tags: ["Figma", "Framer", "Adobe XD", "Tailwind CSS", "shadcn/ui", "Storybook", "Webflow", "Illustrator"],
+    tags: ["PostgreSQL", "Supabase", "MongoDB", "scikit-learn", "faster-whisper"],
   },
   "Outils": {
-    color: "oklch(0.70 0.18 245)",
     skills: [
-      { name: "Git / GitHub", level: 90 },
-      { name: "VS Code", level: 95 },
-      { name: "Vercel / Netlify", level: 85 },
-      { name: "Linux / Terminal", level: 78 },
-      { name: "Jira / Notion", level: 82 },
-      { name: "Postman / Insomnia", level: 80 },
+      { name: "Git / GitHub", use: "tous mes projets" },
+      { name: "Vercel", use: "TorcolBank, ce site" },
+      { name: "Jest", use: "tests de TorcolBank" },
+      { name: "FFmpeg / Remotion", use: "ChokiCutter" },
     ],
-    tags: ["Git", "GitHub Actions", "Vercel", "Netlify", "Linux", "Notion", "Jira", "Postman", "Jest", "Vitest"],
+    tags: ["Git", "GitHub", "Vercel", "Jest", "FFmpeg", "Remotion", "Claude"],
   },
 };
 
-function SkillBar({ name, level, color, delay }: { name: string; level: number; color: string; delay: number }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
-
+function SkillRow({ name, use }: { name: string; use: string }) {
   return (
-    <div ref={ref} className="flex flex-col gap-2">
-      <div className="flex justify-between items-center">
-        <span className="text-sm font-medium">{name}</span>
-        <span className="text-xs text-muted-foreground font-mono">{level}%</span>
-      </div>
-      <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-        <motion.div
-          className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${color}aa, ${color})` }}
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${level}%` } : { width: 0 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay }}
-        />
-      </div>
+    <div className="flex flex-col gap-1 border-b border-border pb-4 last:border-0">
+      <span className="text-sm font-medium">{name}</span>
+      <span className="text-xs text-muted-foreground">Utilisé dans : {use}</span>
     </div>
   );
 }
@@ -90,7 +67,7 @@ export function Skills() {
               Ma <span className="gradient-text-light">boîte à outils</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              Un écosystème de technologies soigneusement choisi pour créer des produits de qualité.
+              Les technologies que j&apos;utilise dans mes projets.
             </p>
           </motion.div>
 
@@ -119,22 +96,15 @@ export function Skills() {
             transition={{ duration: 0.3 }}
             className="grid lg:grid-cols-2 gap-12"
           >
-            {/* Bars */}
-            <div className="flex flex-col gap-5">
-              {current.skills.map((skill, i) => (
-                <SkillBar
-                  key={skill.name}
-                  name={skill.name}
-                  level={skill.level}
-                  color={current.color}
-                  delay={i * 0.08}
-                />
+            <div className="flex flex-col gap-4">
+              {current.skills.map((skill) => (
+                <SkillRow key={skill.name} name={skill.name} use={skill.use} />
               ))}
             </div>
 
             {/* Tags */}
             <div className="flex flex-col gap-4 justify-center">
-              <p className="text-sm text-muted-foreground">Technologies maîtrisées</p>
+              <p className="text-sm text-muted-foreground">Technologies utilisées</p>
               <div className="flex flex-wrap gap-2">
                 {current.tags.map((tag, i) => (
                   <motion.div

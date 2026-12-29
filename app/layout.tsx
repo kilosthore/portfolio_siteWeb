@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio — Développeur & Designer UI/UX",
-  description: "Portfolio professionnel — Développeur fullstack & Designer UI/UX passionné par la création d'expériences digitales élégantes et performantes.",
+  title: "Josué K. | Développeur fullstack à Ottawa",
+  description: "Portfolio de Josué K., développeur fullstack et étudiant en programmation à La Cité, à Ottawa : applications web et outils en Python.",
 };
 
 export default function RootLayout({
