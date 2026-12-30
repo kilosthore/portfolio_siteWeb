@@ -1,0 +1,190 @@
+/*
+ * Un décor = une palette. --c0 et --c1 : le ciel. --c2 à --c5 : les plans, du plus loin au plus proche.
+ * --sol : le premier plan, et le fond de la suite de la page. --titre : le mot géant.
+ */
+.monde[data-decor="montgolfieres"] { --j0: #ffd9a0; --j1: #ff9f77; --j2: #6fb3a8; --j3: #2f8a80; --j4: #17665f; --j5: #0f4f4c; --sol: #0a3a3a; --titre-jour: #0a3a3a; --astre: #fff3cf; --lueur: #ffb52e; }
+.monde[data-decor="bank"] { --j0: #a9e0d2; --j1: #fbf3d2; --j2: #86cdbb; --j3: #3f9f8c; --j4: #1f7a68; --j5: #14604f; --sol: #093c33; --titre-jour: #07332b; --astre: #ffd36b; --lueur: #ffd36b; }
+.monde[data-decor="ball"] { --j0: #ff8a4c; --j1: #ffd38c; --j2: #e8683a; --j3: #a53a26; --j4: #6e2219; --j5: #521711; --sol: #3a100c; --titre-jour: #3a100c; --astre: #fff0b8; --lueur: #ffb52e; }
+.monde[data-decor="clip"] { --j0: #0a2350; --j1: #2a86b8; --j2: #1c5d90; --j3: #134373; --j4: #0d3058; --j5: #081f3f; --sol: #05162e; --titre-jour: #fff6e4; --astre: #ffe6a3; --lueur: #ff7d5c; }
+.monde[data-decor="car"] { --j0: #a8dcee; --j1: #fff0cf; --j2: #f0b65a; --j3: #e98a34; --j4: #cf4a2b; --j5: #96281f; --sol: #4b1512; --titre-jour: #4b1512; --astre: #ffd36b; --lueur: #ffc233; }
+.monde[data-decor="sentier"] { --j0: #0c4a5a; --j1: #f5b06a; --j2: #e2953f; --j3: #1d6a70; --j4: #14525c; --j5: #0f4048; --sol: #06282f; --titre-jour: #fff6e4; --astre: #ffe9b0; --lueur: #ffb52e; }
+.monde[data-decor="courrier"] { --j0: #6cc6ee; --j1: #e6f8ff; --j2: #3fa3d6; --j3: #2585bd; --j4: #14639a; --j5: #0e5a52; --sol: #073354; --titre-jour: #06304f; --astre: #ffe08a; --lueur: #ff8c6b; }
+
+.monde {
+  /* La nuit : chaque couleur glisse vers le premier plan, sans deuxième dessin. */
+  --nuit-part: 0%;
+  --c0: color-mix(in oklab, var(--j0), var(--sol) var(--nuit-part));
+  --c1: color-mix(in oklab, var(--j1), var(--sol) var(--nuit-part));
+  --c2: color-mix(in oklab, var(--j2), var(--sol) var(--nuit-part));
+  --c3: color-mix(in oklab, var(--j3), var(--sol) var(--nuit-part));
+  --c4: color-mix(in oklab, var(--j4), var(--sol) var(--nuit-part));
+  --c5: color-mix(in oklab, var(--j5), var(--sol) var(--nuit-part));
+  --nuage: color-mix(in oklab, #fff8ec, var(--sol) var(--nuit-part));
+  --titre: var(--titre-jour);
+
+  --foreground: #fff6e4;
+  --muted-foreground: color-mix(in srgb, #fff6e4 80%, var(--sol));
+  --card: color-mix(in srgb, var(--sol) 84%, #ffffff);
+  --input: color-mix(in srgb, #fff6e4 58%, var(--sol));
+  --border: rgb(255 246 228 / 22%);
+  --primary: var(--lueur);
+  --primary-foreground: var(--sol);
+  --ring: #ffffff;
+  --peche: var(--lueur);
+  --verre-teinte: color-mix(in srgb, var(--sol) 34%, transparent);
+  --verre-reflet: rgb(255 255 255 / 55%);
+  --verre-ombre: rgb(0 0 0 / 35%);
+  background: var(--sol);
+  color: var(--foreground);
+}
+.dark .monde { --nuit-part: 68%; --titre: #fff6e4; }
+
+.monde-vue {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+  min-height: max(100svh, 44rem);
+  background: linear-gradient(var(--c0), var(--c1) 72%, var(--sol) 92%);
+}
+/* Voile sous les textes : le contraste ne dépend pas du dessin. */
+.monde-vue::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(transparent, var(--sol));
+  pointer-events: none;
+}
+.decor { position: absolute; inset: 0; width: 100%; height: 100%; }
+.monde-mot {
+  position: absolute;
+  z-index: 0;
+  top: 5.2rem;
+  inset-inline: 0;
+  color: var(--titre);
+  font-size: min(calc(92vw / (var(--n) * 0.66)), 30svh);
+  font-weight: 800;
+  line-height: 1.12;
+  text-align: center;
+  white-space: nowrap;
+  overflow: clip;
+}
+.monde-mot span { display: inline-block; }
+.monde-scene { position: absolute; z-index: 2; inset: 0; opacity: 0; }
+.monde-scene[data-prete="true"] { opacity: 1; }
+.monde-scene canvas { display: block; width: 100%; height: 100%; }
+.monde-contenu { position: relative; z-index: 3; width: 100%; max-width: 80rem; margin-inline: auto; padding: 0 1.5rem 1.75rem; pointer-events: none; }
+.monde-contenu a, .monde-contenu button, .monde-contenu .verre, .monde-contenu p, .monde-contenu h2 { pointer-events: auto; }
+
+.duo { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.fiche { padding: 1.4rem 1.5rem; }
+/* Assez sombre pour lire le texte, même quand un objet clair passe derrière. */
+.fiche, .carte { background-color: color-mix(in srgb, var(--sol) 68%, transparent); }
+.fiche h2, .carte h2 { font-size: 1.25rem; font-weight: 700; }
+.fiche ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-block: 0.9rem; }
+.fiche li { display: flex; min-height: 2.4rem; align-items: center; gap: 0.55rem; font-weight: 600; }
+.app-icone { display: inline-flex; width: 2.4rem; height: 2.4rem; flex: none; align-items: center; justify-content: center; border-radius: 0.65rem; background: #fff; }
+.app-icone svg { width: 62%; height: 62%; }
+.app-icone.petite { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; }
+
+.cartes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+.cartes li { animation: arrive 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.cartes li:nth-child(2) { animation-delay: 0.08s; }
+.cartes li:nth-child(3) { animation-delay: 0.16s; }
+.cartes li:nth-child(4) { animation-delay: 0.24s; }
+.cartes a { display: block; height: 100%; border-radius: 24px; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.cartes a:hover, .cartes a:focus-visible { transform: translateY(-6px); }
+.carte { display: flex; height: 100%; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.2rem; }
+.carte p { margin-bottom: auto; padding-right: 1rem; }
+.carte-fleche { position: absolute; top: 1.1rem; right: 1.1rem; width: 1.4rem; height: 1.4rem; transition: transform 200ms; }
+.cartes a:hover .carte-fleche { transform: translate(3px, -3px); }
+
+.bouton-verre { display: inline-flex; min-height: 2.9rem; align-items: center; gap: 0.65rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 1.2rem 0.45rem 0.65rem; background: color-mix(in srgb, var(--sol) 78%, transparent); font-weight: 600; transition: background-color 160ms, transform 160ms ease-out; }
+.bouton-verre.simple { padding-inline: 1.1rem; }
+.bouton-verre:hover { background: var(--sol); transform: translateY(-2px); }
+
+.outils { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); column-gap: 3rem; margin-top: 1.5rem; }
+.outils > div { display: grid; min-height: 4.6rem; grid-template-columns: 6.2rem minmax(0, 1fr); align-items: center; border-top: 1px solid var(--border); padding-block: 0.7rem; }
+.outils > div > span { grid-row: span 2; }
+.outils dt { align-self: end; font-size: 1.1rem; font-weight: 700; }
+.outils dd { align-self: start; grid-column: 2; color: var(--muted-foreground); }
+
+/* Mouvement : les plans montent un par un, le mot sort de l'horizon, puis le décor vit doucement. */
+.couche { transform: translate(calc(var(--px) * var(--p) * 1px), calc(var(--py) * var(--p) * 0.35px)); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.monte { animation: monte 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--o) * 70ms); }
+.monde-mot span { animation: lettre 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(120ms + var(--i) * 35ms); }
+.arrive { animation: arrive 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+.nuage { animation: nuage 60s ease-in-out infinite alternate; }
+.oiseaux { animation: oiseaux 26s linear infinite; }
+.etoile { animation: scintille 4s ease-in-out infinite; }
+.fenetre { animation: fenetre 11s step-end infinite; }
+.onde { animation: onde 2.4s ease-out infinite; }
+.palme { animation: balance 5s ease-in-out infinite alternate; }
+.herbe { animation: herbe 2.8s ease-in-out infinite alternate; }
+.echarpe { transform-origin: 34px 66px; animation: echarpe 1.6s ease-in-out infinite alternate; }
+.reflets { animation: reflets 5s ease-in-out infinite alternate; }
+.bateau { animation: bateau 7s ease-in-out infinite alternate; }
+.feuille { animation: feuille 10s linear infinite; }
+.faisceau { transform-origin: 1262px 470px; animation: faisceau 7s ease-in-out infinite alternate; }
+@keyframes monte { from { transform: translateY(420px); } }
+@keyframes lettre { from { transform: translateY(115%) rotate(6deg); } }
+@keyframes arrive { from { transform: translateY(5rem); opacity: 0; } }
+@keyframes nuage { from { transform: translateX(-70px); } to { transform: translateX(90px); } }
+@keyframes oiseaux { from { transform: translate(-620px, 60px); } to { transform: translate(1400px, -90px); } }
+@keyframes scintille { 50% { opacity: 0.25; } }
+@keyframes fenetre { 0%, 100% { opacity: 1; } 40% { opacity: 0.15; } 70% { opacity: 1; } }
+@keyframes onde { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; } }
+@keyframes balance { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+@keyframes herbe { from { transform: skewX(-5deg); } to { transform: skewX(7deg); } }
+@keyframes echarpe { from { transform: rotate(-7deg) scaleX(0.94); } to { transform: rotate(8deg) scaleX(1.08); } }
+@keyframes reflets { to { transform: translateX(34px); } }
+@keyframes bateau { from { transform: translate(0, 3px); } to { transform: translate(120px, -5px); } }
+@keyframes feuille { to { transform: translate(-160px, 980px); } }
+@keyframes faisceau { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+
+/* D'une page à l'autre : l'ancienne monte, la nouvelle arrive par-dessous. */
+::view-transition-old(.page) { animation: 340ms cubic-bezier(0.7, 0, 0.84, 0) both sort; }
+::view-transition-new(.page) { animation: 620ms cubic-bezier(0.16, 1, 0.3, 1) both entre; }
+@keyframes sort { to { transform: translateY(-12%); filter: brightness(0.6); } }
+@keyframes entre { from { clip-path: inset(100% 0 0 0 round 3rem); } to { clip-path: inset(0 0 0 0 round 0); } }
+
+@media (max-width: 60rem) {
+  .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Écran en hauteur : la 3D en haut, les textes dessous. */
+@media (max-aspect-ratio: 11/10) {
+  .monde-vue { min-height: 100svh; padding-top: 62svh; }
+  .decor { height: 72svh; }
+  .monde-scene { bottom: auto; height: 68svh; }
+  .monde-mot { top: 4.9rem; }
+  .monde-vue::after { height: auto; top: 56svh; background: linear-gradient(transparent, var(--sol) 15svh); }
+}
+@media (max-width: 40rem) {
+  .monde-contenu { padding-inline: 1rem; }
+  .duo { flex-direction: column; align-items: stretch; gap: 1.4rem; }
+  .cartes { gap: 0.6rem; }
+  .carte { padding: 0.9rem; }
+  .carte h2 { font-size: 1.05rem; }
+  .carte p { font-size: 0.95rem; }
+}
+@media (max-width: 23rem) {
+  .carte-fleche { display: none; }
+  .carte p { padding-right: 0; }
+  .carte span { flex-wrap: wrap; }
+  .bouton-verre { font-size: 0.88rem; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  /* Le décor remplit l'écran, les textes viennent en dessous. */
+  .monde-vue { min-height: 0; padding-top: 92svh; }
+  .decor, .monde-scene { bottom: auto; height: 100svh; }
+  .monde-vue::after { top: 78svh; height: auto; background: linear-gradient(transparent, var(--sol) 20svh); }
+  .monde-mot { top: 4.4rem; font-size: min(calc(60vw / (var(--n) * 0.66)), 26svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

@@ -1,0 +1,82 @@
+.orbite {
+  --verre-teinte: hsl(158 60% 12% / 34%);
+  --verre-reflet: hsl(0 0% 100% / 55%);
+  --verre-ombre: hsl(158 80% 4% / 45%);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: 100svh;
+  min-height: 40rem;
+  max-height: 64rem;
+  background: radial-gradient(circle at 62% 42%, #1a8a62, #0f5c42 38%, #072a1e 82%);
+  color: #fff6e4;
+}
+.dark .orbite { background: radial-gradient(circle at 62% 42%, #14694b, #0a3d2c 38%, #041811 82%); }
+.orbite :focus-visible { outline-color: #ffd9a6; }
+
+.orbite-photo {
+  position: absolute;
+  z-index: -2;
+  right: max(-2vw, calc(50vw - 46rem));
+  bottom: 0;
+  width: auto;
+  height: 88%;
+  max-width: none;
+  aspect-ratio: 1;
+  -webkit-mask: linear-gradient(transparent, #000) bottom / 100% 16% no-repeat, linear-gradient(#000, #000) top / 100% 84.2% no-repeat;
+  mask: linear-gradient(#000, transparent) bottom / 100% 16% no-repeat, linear-gradient(#000, #000) top / 100% 84.2% no-repeat;
+  transition: opacity 0.4s;
+}
+.orbite-photo[data-cachee="true"] { opacity: 0; }
+.orbite-toile { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s; }
+.orbite-toile[data-prete="true"] { opacity: 1; }
+
+.orbite-texte {
+  pointer-events: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 6rem 1.5rem 7rem;
+}
+.orbite-texte > * { max-width: 28rem; }
+.orbite-actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; }
+.orbite-texte a { pointer-events: auto; }
+.orbite-texte h1 { font-size: clamp(2.6rem, 4.1vw, 3.9rem); line-height: 1.02; font-weight: 800; }
+.orbite-texte p { margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; }
+.orbite-lien { border-radius: 26px; transition: transform 160ms ease-out; }
+.orbite-lien:hover { transform: translateY(-2px); }
+
+.orbite-menu { position: absolute; bottom: 1.5rem; left: 50%; translate: -50% 0; }
+.orbite-menu a { display: flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 1.5rem; padding-inline: 1.1rem; font-weight: 700; transition: background-color 160ms; }
+.orbite-menu a:hover,
+.orbite-menu a:focus-visible { background: #fff6e4; color: #072a1e; }
+
+@media (max-width: 52rem), (orientation: portrait) {
+  .orbite-photo { right: 50%; bottom: auto; top: 4.6rem; width: min(100vw, 46svh, 44rem); height: auto; translate: 50% 0; }
+  .orbite-texte { justify-content: flex-end; padding: 5rem 1.25rem 7rem; background: linear-gradient(transparent 38%, #072a1ee6 66%, #072a1e); }
+  .orbite-texte h1 { font-size: clamp(1.75rem, min(9vw, 6svh), 4rem); }
+  .orbite-texte p { margin-top: 0.75rem; font-size: 1.05rem; }
+}
+@media (max-width: 52rem) {
+  .orbite-actions { gap: 0.5rem; margin-top: 1.1rem; }
+  .orbite-actions a { flex: 1; }
+  .orbite-actions a > div { padding-inline: 0.5rem; font-size: 0.95rem; text-align: center; line-height: 1.2; }
+  .orbite-menu { right: 1rem; bottom: 1rem; left: 1rem; translate: none; }
+  .orbite-menu a { flex: 1; padding-inline: 0; }
+  .orbite-menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .orbite { min-height: 24rem; }
+  .orbite-photo { top: auto; bottom: 0; right: 1rem; width: auto; height: 84%; translate: none; }
+  .orbite-texte { justify-content: center; padding: 4.5rem 1.25rem 4.5rem; background: none; }
+  .orbite-texte h1 { font-size: 1.7rem; }
+  .orbite-texte p { font-size: 1rem; }
+}
+@media (max-width: 22rem) {
+  .orbite-texte h1 { font-size: 1.75rem; }
+  .orbite-texte p { font-size: 1rem; }
+}

@@ -1,44 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Code2, Mail } from "lucide-react";
-import { GITHUB_URL } from "@/lib/projects";
-
-const socials = [
-  { icon: Code2, href: GITHUB_URL, label: "GitHub" },
-  { icon: Mail, href: "mailto:josuekilongozi4@gmail.com", label: "Email" },
-];
+import { ArrowUp } from "lucide-react";
+import { useText } from "@/lib/i18n";
+import { UPDATED } from "@/lib/projects";
 
 export function Footer() {
+  const { lang, t } = useText();
+  const date = new Intl.DateTimeFormat(lang === "fr" ? "fr-CA" : "en-CA", { dateStyle: "long", timeZone: "UTC" }).format(new Date(UPDATED));
+
   return (
-    <footer className="border-t border-border/50 py-12 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start gap-1">
-          <span className="font-mono text-sm font-semibold gradient-text-light">&lt;JK /&gt;</span>
-          <p className="text-xs text-muted-foreground">Développeur fullstack</p>
-        </div>
-
-        <div className="flex items-center gap-4">
-          {socials.map(({ icon: Icon, href, label }) => (
-            <motion.a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-200"
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Icon className="h-4 w-4" />
-            </motion.a>
-          ))}
-        </div>
-
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} — Josué K.
-        </p>
-      </div>
+    <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-12 sm:px-6">
+      <p className="font-bold">Josué K.</p>
+      <p className="text-sm text-muted-foreground">
+        {t.footer.updated} <time dateTime={UPDATED}>{date}</time>
+      </p>
+      <a href="#" className="lien">
+        {t.footer.top}
+        <ArrowUp className="size-4" aria-hidden="true" />
+      </a>
     </footer>
   );
 }

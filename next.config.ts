@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Anime le passage d'une page à l'autre (option encore expérimentale de Next.js).
+  experimental: { viewTransition: true },
 };
 
 export default nextConfig;

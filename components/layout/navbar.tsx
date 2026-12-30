@@ -1,117 +1,112 @@
 "use client";
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { Glass } from "@/components/ui/glass";
+import { setLang, useText, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { label: "À propos", href: "#about" },
-  { label: "Compétences", href: "#skills" },
-  { label: "Projets", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+const languages: { code: Lang; name: string }[] = [
+  { code: "fr", name: "Français" },
+  { code: "en", name: "English" },
 ];
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollY } = useScroll();
+function LanguageSwitch() {
+  const { lang, t } = useText();
+  return (
+    <div role="group" aria-label={t.language} className="flex">
+      {languages.map(({ code, name }) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-label={name}
+          aria-pressed={lang === code}
+          onClick={() => setLang(code)}
+          className={cn("h-11 min-w-10 rounded-full px-2 text-sm font-bold", lang === code ? "underline decoration-peche decoration-3 underline-offset-6" : "text-muted-foreground")}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
 
-  useMotionValueEvent(scrollY, "change", (v) => setScrolled(v > 50));
+export function Navbar() {
+  const { lang, t } = useText();
+  const path = usePathname();
+  const current = (href: string) => (path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined);
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const links = [
+    { label: t.nav.projects, href: "/projets" },
+    { label: t.nav.about, href: "/parcours" },
+    { label: t.nav.contact, href: "/contact" },
+  ];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
 
   return (
-    <motion.header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        scrolled ? "glass py-3 shadow-lg shadow-black/5" : "py-6 bg-transparent"
-      )}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <motion.a
-          href="#"
-          className="font-mono text-sm font-semibold tracking-wider"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          <span className="gradient-text-light">&lt;JK /&gt;</span>
-        </motion.a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link, i) => (
-            <motion.a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 relative group"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * i + 0.3, duration: 0.4 }}
-            >
+    <header ref={header} className="fixed inset-x-0 top-3 z-50 mx-auto max-w-7xl px-4 sm:top-4 sm:px-6">
+      <Glass className="verre-lisible flex h-14 items-center justify-between gap-2 pl-6 pr-2" radius={28} bezel={22} strength={46} blur={5}>
+        <Link href="/" aria-label={t.nav.home} className="text-lg font-bold tracking-tight">
+          Josué K.
+        </Link>
+        <nav aria-label={t.nav.label} className="hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={current(link.href)} className="flex h-11 items-center rounded-full px-4 font-semibold hover:bg-foreground/10 aria-[current]:bg-foreground aria-[current]:text-background">
               {link.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full" />
-            </motion.a>
+            </Link>
           ))}
         </nav>
-
-        <div className="flex items-center gap-3">
+        <div className="flex items-center">
+          <LanguageSwitch />
           <ThemeToggle />
-          <motion.a
-            href="#contact"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-primary text-primary-foreground hover:opacity-90 transition-all duration-200 glow-sm"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6, duration: 0.4 }}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            Me contacter
-          </motion.a>
-
-          {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-1.5 w-6"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            ref={toggle}
+            type="button"
+            aria-label={open ? t.nav.close : t.nav.open}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen(!open)}
+            className="flex size-11 items-center justify-center rounded-full hover:bg-foreground/10 md:hidden"
           >
-            <motion.span
-              className="h-px w-6 bg-foreground block"
-              animate={mobileOpen ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }}
-            />
-            <motion.span
-              className="h-px w-6 bg-foreground block"
-              animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-            />
-            <motion.span
-              className="h-px w-6 bg-foreground block"
-              animate={mobileOpen ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }}
-            />
+            {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>
         </div>
-      </div>
+      </Glass>
 
-      {/* Mobile Menu */}
-      <motion.div
-        className="md:hidden overflow-hidden"
-        initial={false}
-        animate={mobileOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <nav className="flex flex-col gap-4 px-6 pt-4 pb-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      </motion.div>
-    </motion.header>
+      <nav id="menu-mobile" aria-label={t.nav.label} hidden={!open} className="mt-2 rounded-[1.75rem] border bg-card p-3 shadow-xl md:hidden">
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} aria-current={current(link.href)} onClick={() => setOpen(false)} className="flex min-h-14 items-center rounded-2xl px-4 text-2xl font-bold hover:bg-muted aria-[current]:bg-muted">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
